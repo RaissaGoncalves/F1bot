@@ -1,7 +1,7 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/test_robot_localization_estimator.dir/test/test_robot_localization_estimator.cpp.o"
-  "/home/ubuntu/F1bot/devel/lib/robot_localization/test_robot_localization_estimator.pdb"
   "/home/ubuntu/F1bot/devel/lib/robot_localization/test_robot_localization_estimator"
+  "/home/ubuntu/F1bot/devel/lib/robot_localization/test_robot_localization_estimator.pdb"
+  "CMakeFiles/test_robot_localization_estimator.dir/test/test_robot_localization_estimator.cpp.o"
 )
 
 # Per-language clean rules from dependency scanning.

@@ -1,7 +1,7 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/filter_base.dir/src/filter_base.cpp.o"
   "/home/ubuntu/F1bot/devel/lib/libfilter_base.pdb"
   "/home/ubuntu/F1bot/devel/lib/libfilter_base.so"
+  "CMakeFiles/filter_base.dir/src/filter_base.cpp.o"
 )
 
 # Per-language clean rules from dependency scanning.

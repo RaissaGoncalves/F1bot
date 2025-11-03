@@ -1,7 +1,7 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/ekf_localization_nodelet.dir/src/ekf_localization_nodelet.cpp.o"
   "/home/ubuntu/F1bot/devel/lib/libekf_localization_nodelet.pdb"
   "/home/ubuntu/F1bot/devel/lib/libekf_localization_nodelet.so"
+  "CMakeFiles/ekf_localization_nodelet.dir/src/ekf_localization_nodelet.cpp.o"
 )
 
 # Per-language clean rules from dependency scanning.

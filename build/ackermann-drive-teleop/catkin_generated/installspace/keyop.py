@@ -50,8 +50,8 @@ class AckermannDriveKeyop:
             max_speed = float(args[0])
             max_steering_angle = float(args[1])
         else:
-            max_speed = 5
-            max_steering_angle = 10
+            max_speed = 10
+            max_steering_angle = 0.20
 
         if len(args) > 2:
             cmd_topic = '/' + args[2]
@@ -64,7 +64,7 @@ class AckermannDriveKeyop:
         for key in key_bindings:
             key_bindings[key] = \
                     (key_bindings[key][0] * float(max_speed) / 20,
-                     key_bindings[key][1] * float(max_steering_angle) / 10)
+                     key_bindings[key][1] * float(max_steering_angle) / 20)
 
         self.speed = 0
         self.steering_angle = 0

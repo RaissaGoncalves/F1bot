@@ -1,5 +1,4 @@
-#!/usr/bin/env python
-
+#!/usr/bin/env python3
 
 from tf.transformations import euler_from_quaternion
 import tf
@@ -51,12 +50,8 @@ rospy.init_node("Subscriber_Node", anonymous=True)
 current_time = rospy.Time.now()
 last_time = rospy.Time.now()
 
-
-
-
 current_time = rospy.Time.now()
 last_time = rospy.Time.now()
-
 
 def encoder(pin):
     global pin26_prevtime, pin26_counter, pin26_time, t, vel
@@ -76,7 +71,6 @@ def encoder(pin):
         pin26_counter = 0
         t = 0
 
-
 def callback(data):
     global angle, set_vel, PAng
     drive_msg = data
@@ -87,46 +81,39 @@ def callback(data):
     #print("ANGULO TESTE",angle)
     # print("=====================================================")
 
-
 def callback2(data):
     global yaw, orientation_list, roll, pitch
     orientation_q = data.orientation
     orientation_list = [orientation_q.x, orientation_q.y,
                         orientation_q.z, orientation_q.w]
     (roll, pitch, yaw) = euler_from_quaternion(orientation_list)
-    print yaw
-
-
+    print(yaw)
 
 def listener():
-    
     rospy.Subscriber('Drive', AckermannDriveStamped, callback)
     rospy.Subscriber('/imu/data', Imu, callback2)
-
 
 def publisher():
     global x,y,yaw,x_vel,y_vel
     #rospy.Publisher("Odom", Odometry, queue_size=1)
     # rospy.spin()
     while not rospy.is_shutdown():
-    	odom_quat = tf.transformations.quaternion_from_euler(0, 0, yaw)
-    	odom_broadcaster.sendTransform(
-       		(x, y, 0.),
-       		odom_quat,
-       	 	current_time,
-       	 	"base_link",
-       	 	"odom"
-    	)
-    	odom = Odometry()
-    	odom.header.stamp = rospy.Time.now()
-    	odom.header.frame_id = "odom"
+        odom_quat = tf.transformations.quaternion_from_euler(0, 0, yaw)
+        odom_broadcaster.sendTransform(
+            (x, y, 0.),
+            odom_quat,
+            current_time,
+            "base_link",
+            "odom"
+        )
+        odom = Odometry()
+        odom.header.stamp = rospy.Time.now()
+        odom.header.frame_id = "odom"
 
-    	odom.pose.pose = Pose(Point(x, y, 0.), Quaternion(*odom_quat))
-    	odom.child_frame_id = "base_link"
-    	odom.twist.twist = Twist(Vector3(x_vel, y_vel, 0), Vector3(0, 0, 0))
-    	odom_pub.publish(odom)
-
-
+        odom.pose.pose = Pose(Point(x, y, 0.), Quaternion(*odom_quat))
+        odom.child_frame_id = "base_link"
+        odom.twist.twist = Twist(Vector3(x_vel, y_vel, 0), Vector3(0, 0, 0))
+        odom_pub.publish(odom)
 
 gpio.setwarnings(False)
 
@@ -165,13 +152,12 @@ Pi = 50
 gpio.add_event_detect(26, gpio.BOTH, encoder)
 pwm2reg = 0
 
- 
 def steering_wheel():
     global vel, pwm2reg, set_vel, PAng, angle, yaww, orientation_list, yaw, x, y, dt, tint, last_time,roll, pitch
     while not rospy.is_shutdown():
         #current_time = rospy.Time.now()
         #dt = (current_time - last_time).to_sec()
-	# Start conversion
+        # Start conversion
         bus.write_i2c_block_data(address, reg_config, config)
         # Wait for conversion
         # time.sleep(0.02)
@@ -183,7 +169,7 @@ def steering_wheel():
             value -= 1 << 16
         # Convert value to voltage
         v = value * 4.096 / 32768
-	
+    
         print("====================================================")
         print("YAW: ", yaw)
         print("====================================================")
@@ -232,9 +218,10 @@ def steering_wheel():
         #set_vel = 250
         vel = vel/525
         error2 = 5.25*(set_vel-vel)
-        #print("velocidade setada", set_vel)
+        print("velocidade_atual", vel)
+        print("velocidade setada", set_vel)
         #print("erro na velocidade", error2)
-	#error2 = 0
+        #error2 = 0
         if error2 > 0 and abs(error2) > 0:
             pwm2reg = pwm2reg + 0.05
   #          print("pwm", pwm2reg)
@@ -263,48 +250,46 @@ def steering_wheel():
 
         print("VEL 1: ", velo)
         x_vel = vel * math.cos(yaw)
-        print("Velocidade em X: ", x_vel)
-        print("====================================================")
-        print("cos", math.cos(yaw))
-        print("SEN", math.sin(yaw))
+        #print("Velocidade em X: ", x_vel)
+        #print("====================================================")
+        #print("cos", math.cos(yaw))
+        #print("SEN", math.sin(yaw))
         y_vel = vel * math.sin(yaw)
-        print("Velocidade em Y: ", y_vel)
-        print("====================================================")
+        #print("Velocidade em Y: ", y_vel)
+        #print("====================================================")
         if vel < 5 * vm and vel > vm/5:
             x = x + 1.15*(x_vel * dt)
             y = y + 1.15*(y_vel * dt)
-        print("Distancia em X: ", x)
-        print("====================================================")
-        print("Distancia em Y: ", y)
-        print("====================================================")
+        #print("Distancia em X: ", x)
+        #print("====================================================")
+        #print("Distancia em Y: ", y)
+        #print("====================================================")
 
         odom_quat = tf.transformations.quaternion_from_euler(roll, pitch, yaw)
-    	odom_broadcaster.sendTransform(
-    	    (x, y, odom_quat[2]),
+        odom_broadcaster.sendTransform(
+            (x, y, odom_quat[2]),
             odom_quat,
             current_time,
             "base_link",
             "odom"
         )
-    	odom = Odometry()
-    	odom.header.stamp = rospy.Time.now()
-    	odom.header.frame_id = "odom"
+        odom = Odometry()
+        odom.header.stamp = rospy.Time.now()
+        odom.header.frame_id = "odom"
 
-    	odom.pose.pose = Pose(Point(x, y, 0.), Quaternion(*odom_quat))
-    	odom.child_frame_id = "base_link"
-    	odom.twist.twist = Twist(Vector3(x_vel, y_vel, 0), Vector3(0, 0, 0))
-    	odom_pub.publish(odom)
+        odom.pose.pose = Pose(Point(x, y, 0.), Quaternion(*odom_quat))
+        odom.child_frame_id = "base_link"
+        odom.twist.twist = Twist(Vector3(x_vel, y_vel, 0), Vector3(0, 0, 0))
+        odom_pub.publish(odom)
 
-
-
-        
         #last_time = current_time
+
 if __name__ == '__main__':
     try:
         listener()
         steering_wheel()
-#	publisher()
-	#odom_pub.publish(odom)
+#       publisher()
+        #odom_pub.publish(odom)
     except rospy.ROSInterruptException:
-    	rospy.logerr("ROS Interrupt Exception! Just ignore the exception!")
+        rospy.logerr("ROS Interrupt Exception! Just ignore the exception!")
     #  pass

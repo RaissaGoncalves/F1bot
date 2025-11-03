@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/steering_generate_messages_nodejs"
   "/home/ubuntu/F1bot/devel/share/gennodejs/ros/steering/msg/steer.js"
+  "CMakeFiles/steering_generate_messages_nodejs"
 )
 
 # Per-language clean rules from dependency scanning.

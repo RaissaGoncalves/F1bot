@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 import rospy
 import math
@@ -7,7 +7,6 @@ from smbus2 import SMBus
 import RPi.GPIO as gpio
 
 # Intializate Node
-
 rospy.init_node("SteeringDrive", anonymous=True)
 
 # Global Variables
@@ -16,16 +15,14 @@ current_time = rospy.Time.now()
 last_time = rospy.Time.now()
 
 # Functions
-
 def callback(data):
     global angle
     drive_msg = data
     angle = data.drive.steering_angle
+    print("esse e o angulo", angle)
 
 # Initializate Subscriber
 rospy.Subscriber('Drive', AckermannDriveStamped, callback)
-
-
 
 # GPIO Setup
 gpio.setwarnings(False)
@@ -57,7 +54,7 @@ def steering_wheel():
     kd = 0.1                          # Diferencial PID Gain
     ki = 1                            # Integral PID Gain
 
-    maxangle = 0.18                   # Max angle RAD
+    maxangle = 0.18                # Max angle RAD
     while not rospy.is_shutdown():
         current_time = rospy.Time.now()             #Time for delta T
         dt = (current_time - last_time).to_sec()    #Calculate delta T
@@ -78,14 +75,14 @@ def steering_wheel():
 
         # Wait a second to start again
         #angle = angle*1.8  # to keyboard
-	#angle= 0                 # in radians
+        #angle= 0                 # in radians
         print("====================================================")
         print('Angle: ', angle)
         print("====================================================")
 
-	if angle > maxangle:
+        if angle > maxangle:
             angle = maxangle
-	if angle < -maxangle:
+        if angle < -maxangle:
             angle = -maxangle
         #if angle > maxangle:
         #    angle = maxangle
@@ -95,7 +92,6 @@ def steering_wheel():
         print("Angulo setado antes: ", angle)
         print("====================================================")
 
-        
         steerangle = ((angle*180)/math.pi)/44.44+1.65  # SET ANGLE
 
         # Control Calculate
@@ -113,13 +109,10 @@ def steering_wheel():
         print('Steering Angle: ', steerangle)
         print("====================================================")
 
-
-
         # motor power
         pwr = abs(u)
 
         # TODO adjust the error
-
         if(pwr > 15):
             pwr = 15
 
@@ -149,12 +142,10 @@ def steering_wheel():
 
         last_time = current_time
 
-
 if __name__ == '__main__':
     try:
         steering_wheel()
-
     except rospy.ROSInterruptException:
         rospy.logerr("ROS Interrupt Exception! Just ignore the exception!")
-	angle = 0
+        angle = 0
         gpio.output(22,0)

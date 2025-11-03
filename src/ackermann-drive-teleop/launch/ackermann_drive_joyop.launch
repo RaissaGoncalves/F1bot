@@ -7,4 +7,3 @@
   <!-- Launch ackermann_drive_joyop to teleoperate robots with ackermann steering -->
   <node name="ackermann_drive_joyop" type="ackermann_drive_joyop.py" pkg="ackermann_drive_teleop" output='screen' args="$(arg max_speed) $(arg max_angle)"/>
 </launch>
-

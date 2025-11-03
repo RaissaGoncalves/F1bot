@@ -1,6 +1,6 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/steering_generate_messages_cpp"
   "/home/ubuntu/F1bot/devel/include/steering/steer.h"
+  "CMakeFiles/steering_generate_messages_cpp"
 )
 
 # Per-language clean rules from dependency scanning.

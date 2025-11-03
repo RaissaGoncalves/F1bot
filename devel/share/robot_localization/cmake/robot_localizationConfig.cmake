@@ -154,7 +154,7 @@ foreach(library ${libraries})
     set(lib_path "")
     set(lib "${library}-NOTFOUND")
     # since the path where the library is found is returned we have to iterate over the paths manually
-    foreach(path /home/ubuntu/F1bot/devel/lib;/home/ubuntu/F1bot/devel/lib;/opt/ros/melodic/lib)
+    foreach(path /home/ubuntu/F1bot/devel/lib;/home/ubuntu/F1bot/devel/lib;/opt/ros/noetic/lib)
       find_library(lib ${library}
         PATHS ${path}
         NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
@@ -211,7 +211,7 @@ foreach(depend ${depends})
   _unpack_libraries_with_build_configuration(robot_localization_LIBRARIES ${robot_localization_LIBRARIES})
 
   _list_append_unique(robot_localization_LIBRARY_DIRS ${${robot_localization_dep}_LIBRARY_DIRS})
-  list(APPEND robot_localization_EXPORTED_TARGETS ${${robot_localization_dep}_EXPORTED_TARGETS})
+  _list_append_deduplicate(robot_localization_EXPORTED_TARGETS ${${robot_localization_dep}_EXPORTED_TARGETS})
 endforeach()
 
 set(pkg_cfg_extras "robot_localization-msg-extras.cmake")

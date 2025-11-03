@@ -1,14 +1,9 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 '''
 ackermann_drive_joyop.py:
     A ros joystick teleoperation script for ackermann steering based robots
 '''
-
-__author__ = 'George Kouros'
-__license__ = 'GPLv3'
-__maintainer__ = 'George Kouros'
-__email__ = 'gkourosg@yahoo.gr'
 
 import rospy
 from ackermann_msgs.msg import AckermannDrive
@@ -40,9 +35,8 @@ class AckermannDriveJoyop:
         rospy.loginfo('ackermann_drive_joyop_node initialized')
 
     def joy_callback(self, joy_msg):
-        self.speed = joy_msg.axes[2] * self.max_speed;
-        self.steering_angle = joy_msg.axes[3] * self.max_steering_angle;
-
+        self.speed = joy_msg.axes[2] * self.max_speed
+        self.steering_angle = joy_msg.axes[3] * self.max_steering_angle
 
     def pub_callback(self, event):
         ackermann_cmd_msg = AckermannDrive()

@@ -2,7 +2,7 @@
 
 message(STATUS "ackermann_msgs: 2 messages, 0 services")
 
-set(MSG_I_FLAGS "-Iackermann_msgs:/home/ubuntu/F1bot/src/ackermann_msgs/msg;-Istd_msgs:/opt/ros/melodic/share/std_msgs/cmake/../msg")
+set(MSG_I_FLAGS "-Iackermann_msgs:/home/ubuntu/F1bot/src/ackermann_msgs/msg;-Istd_msgs:/opt/ros/noetic/share/std_msgs/cmake/../msg")
 
 # Find all generators
 find_package(gencpp REQUIRED)
@@ -42,7 +42,7 @@ _generate_msg_cpp(ackermann_msgs
 _generate_msg_cpp(ackermann_msgs
   "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDriveStamped.msg"
   "${MSG_I_FLAGS}"
-  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/melodic/share/std_msgs/cmake/../msg/Header.msg"
+  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/noetic/share/std_msgs/cmake/../msg/Header.msg"
   ${CATKIN_DEVEL_PREFIX}/${gencpp_INSTALL_DIR}/ackermann_msgs
 )
 
@@ -83,7 +83,7 @@ _generate_msg_eus(ackermann_msgs
 _generate_msg_eus(ackermann_msgs
   "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDriveStamped.msg"
   "${MSG_I_FLAGS}"
-  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/melodic/share/std_msgs/cmake/../msg/Header.msg"
+  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/noetic/share/std_msgs/cmake/../msg/Header.msg"
   ${CATKIN_DEVEL_PREFIX}/${geneus_INSTALL_DIR}/ackermann_msgs
 )
 
@@ -124,7 +124,7 @@ _generate_msg_lisp(ackermann_msgs
 _generate_msg_lisp(ackermann_msgs
   "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDriveStamped.msg"
   "${MSG_I_FLAGS}"
-  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/melodic/share/std_msgs/cmake/../msg/Header.msg"
+  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/noetic/share/std_msgs/cmake/../msg/Header.msg"
   ${CATKIN_DEVEL_PREFIX}/${genlisp_INSTALL_DIR}/ackermann_msgs
 )
 
@@ -165,7 +165,7 @@ _generate_msg_nodejs(ackermann_msgs
 _generate_msg_nodejs(ackermann_msgs
   "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDriveStamped.msg"
   "${MSG_I_FLAGS}"
-  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/melodic/share/std_msgs/cmake/../msg/Header.msg"
+  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/noetic/share/std_msgs/cmake/../msg/Header.msg"
   ${CATKIN_DEVEL_PREFIX}/${gennodejs_INSTALL_DIR}/ackermann_msgs
 )
 
@@ -206,7 +206,7 @@ _generate_msg_py(ackermann_msgs
 _generate_msg_py(ackermann_msgs
   "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDriveStamped.msg"
   "${MSG_I_FLAGS}"
-  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/melodic/share/std_msgs/cmake/../msg/Header.msg"
+  "/home/ubuntu/F1bot/src/ackermann_msgs/msg/AckermannDrive.msg;/opt/ros/noetic/share/std_msgs/cmake/../msg/Header.msg"
   ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/ackermann_msgs
 )
 

@@ -1,7 +1,7 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/ackermann_msgs_generate_messages_nodejs"
   "/home/ubuntu/F1bot/devel/share/gennodejs/ros/ackermann_msgs/msg/AckermannDrive.js"
   "/home/ubuntu/F1bot/devel/share/gennodejs/ros/ackermann_msgs/msg/AckermannDriveStamped.js"
+  "CMakeFiles/ackermann_msgs_generate_messages_nodejs"
 )
 
 # Per-language clean rules from dependency scanning.

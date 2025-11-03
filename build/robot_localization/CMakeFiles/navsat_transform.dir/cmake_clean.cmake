@@ -1,7 +1,7 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/navsat_transform.dir/src/navsat_transform.cpp.o"
   "/home/ubuntu/F1bot/devel/lib/libnavsat_transform.pdb"
   "/home/ubuntu/F1bot/devel/lib/libnavsat_transform.so"
+  "CMakeFiles/navsat_transform.dir/src/navsat_transform.cpp.o"
 )
 
 # Per-language clean rules from dependency scanning.

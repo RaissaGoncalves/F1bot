@@ -1,7 +1,7 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/rf2o_laser_odometry_node.dir/src/CLaserOdometry2DNode.cpp.o"
-  "/home/ubuntu/F1bot/devel/lib/rf2o_laser_odometry/rf2o_laser_odometry_node.pdb"
   "/home/ubuntu/F1bot/devel/lib/rf2o_laser_odometry/rf2o_laser_odometry_node"
+  "/home/ubuntu/F1bot/devel/lib/rf2o_laser_odometry/rf2o_laser_odometry_node.pdb"
+  "CMakeFiles/rf2o_laser_odometry_node.dir/src/CLaserOdometry2DNode.cpp.o"
 )
 
 # Per-language clean rules from dependency scanning.

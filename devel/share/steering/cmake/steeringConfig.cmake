@@ -154,7 +154,7 @@ foreach(library ${libraries})
     set(lib_path "")
     set(lib "${library}-NOTFOUND")
     # since the path where the library is found is returned we have to iterate over the paths manually
-    foreach(path /home/ubuntu/F1bot/devel/lib;/home/ubuntu/F1bot/devel/lib;/opt/ros/melodic/lib)
+    foreach(path /home/ubuntu/F1bot/devel/lib;/home/ubuntu/F1bot/devel/lib;/opt/ros/noetic/lib)
       find_library(lib ${library}
         PATHS ${path}
         NO_DEFAULT_PATH NO_CMAKE_FIND_ROOT_PATH)
@@ -211,7 +211,7 @@ foreach(depend ${depends})
   _unpack_libraries_with_build_configuration(steering_LIBRARIES ${steering_LIBRARIES})
 
   _list_append_unique(steering_LIBRARY_DIRS ${${steering_dep}_LIBRARY_DIRS})
-  list(APPEND steering_EXPORTED_TARGETS ${${steering_dep}_EXPORTED_TARGETS})
+  _list_append_deduplicate(steering_EXPORTED_TARGETS ${${steering_dep}_EXPORTED_TARGETS})
 endforeach()
 
 set(pkg_cfg_extras "steering-msg-extras.cmake")

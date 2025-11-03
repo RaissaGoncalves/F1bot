@@ -2,7 +2,7 @@
 
 message(STATUS "steering: 1 messages, 0 services")
 
-set(MSG_I_FLAGS "-Isteering:/home/ubuntu/F1bot/src/steering/msg;-Istd_msgs:/opt/ros/melodic/share/std_msgs/cmake/../msg")
+set(MSG_I_FLAGS "-Isteering:/home/ubuntu/F1bot/src/steering/msg;-Istd_msgs:/opt/ros/noetic/share/std_msgs/cmake/../msg")
 
 # Find all generators
 find_package(gencpp REQUIRED)
@@ -248,11 +248,12 @@ if(genpy_INSTALL_DIR AND EXISTS ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/stee
     PATTERN "__init__.pyc" EXCLUDE
   )
   # install init files which are not in the root folder of the generated code
+  string(REGEX REPLACE "([][+.*()^])" "\\\\\\1" ESCAPED_PATH "${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/steering")
   install(
     DIRECTORY ${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/steering
     DESTINATION ${genpy_INSTALL_DIR}
     FILES_MATCHING
-    REGEX "${CATKIN_DEVEL_PREFIX}/${genpy_INSTALL_DIR}/steering/.+/__init__.pyc?$"
+    REGEX "${ESCAPED_PATH}/.+/__init__.pyc?$"
   )
 endif()
 if(TARGET std_msgs_generate_messages_py)

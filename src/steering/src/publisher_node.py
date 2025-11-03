@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 import rospy
 from steering import util
 from std_msgs.msg import String
@@ -11,7 +11,7 @@ def callback():
    rospy.loginfo("Started")
    while not rospy.is_shutdown():
       msg = steer()
-      msg.a =0
+      msg.a = 10
       pub.publish(msg)
       rate.sleep()
 

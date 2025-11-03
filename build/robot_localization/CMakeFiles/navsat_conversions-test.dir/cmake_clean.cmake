@@ -1,7 +1,7 @@
 file(REMOVE_RECURSE
-  "CMakeFiles/navsat_conversions-test.dir/test/test_navsat_conversions.cpp.o"
-  "/home/ubuntu/F1bot/devel/lib/robot_localization/navsat_conversions-test.pdb"
   "/home/ubuntu/F1bot/devel/lib/robot_localization/navsat_conversions-test"
+  "/home/ubuntu/F1bot/devel/lib/robot_localization/navsat_conversions-test.pdb"
+  "CMakeFiles/navsat_conversions-test.dir/test/test_navsat_conversions.cpp.o"
 )
 
 # Per-language clean rules from dependency scanning.

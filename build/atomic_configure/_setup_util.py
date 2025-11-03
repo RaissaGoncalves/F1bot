@@ -268,7 +268,7 @@ if __name__ == '__main__':
 
         if not args.local:
             # environment at generation time
-            CMAKE_PREFIX_PATH = r'/home/ubuntu/F1bot/devel;/opt/ros/melodic'.split(';')
+            CMAKE_PREFIX_PATH = r'/home/ubuntu/F1bot/devel;/opt/ros/noetic;/home/ubuntu/F1bot/src/ydlidar_sdk;/home/ubuntu/F1bot/src/ydlidar_sdk'.split(';')
         else:
             # don't consider any other prefix path than this one
             CMAKE_PREFIX_PATH = []
